@@ -7,11 +7,6 @@ http:
   port: "8081"
   timeout: "15000"
 
-
-oauth.sf: 
-  URL: " https://ntnconnect--muledev.sandbox.my.salesforce.com/services/oauth2/token"
-  scopes:  "api, refresh_token, offline_access"
-
 sf:
   user: "ntnmule@prowesssoft.com.muledev"
   authURL : "https://ntnconnect--muledev.sandbox.my.salesforce.com/services/Soap/u/58.0"

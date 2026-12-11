@@ -3,11 +3,6 @@ app:
   env: "UAT"
   name:    "ntn-products-jde-salesforce-sync-app"
   
-  
-oauth.sf: 
-  URL: "https://ntnconnect--stage.sandbox.my.salesforce.com/services/oauth2/token"
-  scopes:  "api, refresh_token, offline_access" 
-    
 http:
   host: "0.0.0.0"
   port: "8081"
