@@ -4,7 +4,12 @@ db:
   
 #ntn web service details
 sf:
-  password : "![2YNZt1lm+MRm7qkhAuEumw==]"
+  securityToken: "![pxS/bMSXsKXRM/Ph2PWwFqE1Lk9fXlTzNNGx3zwfAz8=]"
+  password: "![2YNZt1lm+MRm7qkhAuEumw==]"
+  consumerKey: "![EcXBTeWMMaVCEEi9WUaGSqE09nvQOCXB8A0KkGVWkyZOBaY1+m0B7te3JSWrKUPCfd9wxS9PIB5P3AFn9zrs5pg815nBHF0V3G8dltx78IhdjTzU31pnEA==]"
+  consumerSecret: "![/R6rU6BCBm6HSsMJWPKTSd97S0VwGuQdqnnCRpYHdgJfJ7hb/Va5860uD6lVzmQ/95UtFnynjLulyE8DlNQGAyDIjV/aQhK2]"
+  oauth.consumerKey: "![EcXBTeWMMaVCEEi9WUaGSqE09nvQOCXBNsj2DmbRC/AbhwEmbaAz3adwVpRuDlDO0jwtiD6dMvGVpYdaa9Cyo7Qfxk5QS3bTuZ1PoOd4gwzvcgdtzAicLg==]"
+  oauth.consumerSecret: "![rXBTZHgAEezsVvgpeAsgc0dmxqgxyklP69vBR26Cne4032Y66u2ERVqf2IpGsXOCOL8Gv+Bbj55/CHp2Gd7HgWDyOo2xLuhO]"
   token : "![pxS/bMSXsKXRM/Ph2PWwFqE1Lk9fXlTzNNGx3zwfAz8=]" 
   key: "![EcXBTeWMMaVCEEi9WUaGSqE09nvQOCXB8A0KkGVWkyZOBaY1+m0B7te3JSWrKUPCfd9wxS9PIB5P3AFn9zrs5pg815nBHF0V3G8dltx78IhdjTzU31pnEA==]"
   secret: "![/R6rU6BCBm6HSsMJWPKTSd97S0VwGuQdqnnCRpYHdgJfJ7hb/Va5860uD6lVzmQ/95UtFnynjLulyE8DlNQGAyDIjV/aQhK2]"
@@ -13,9 +18,6 @@ smtp:
   user: "![hRt1ri9KnH7VngaJcayGZ0D8arLBERHy1f3i+Ca4XPI=]"
   password: "![OEVUB1RAzXUZjFnqchS9G5/7TrXXCDHG]"
 
-oauth.sf:
-  key: "![EcXBTeWMMaVCEEi9WUaGSqE09nvQOCXBNsj2DmbRC/AbhwEmbaAz3adwVpRuDlDO0jwtiD6dMvGVpYdaa9Cyo7Qfxk5QS3bTuZ1PoOd4gwzvcgdtzAicLg==]"  
-  secret: "![rXBTZHgAEezsVvgpeAsgc0dmxqgxyklP69vBR26Cne4032Y66u2ERVqf2IpGsXOCOL8Gv+Bbj55/CHp2Gd7HgWDyOo2xLuhO]"     
   
 outlook:
  client_id: "![U13gBD8x24vFufV3KGX8YBv+HgbIQtJkKEiyApL+cR9XDBc71jLO3g==]"      

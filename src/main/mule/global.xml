@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <mule
-	xmlns:tls="http://www.mulesoft.org/schema/mule/tls"
 	xmlns:outlook365="http://www.mulesoft.org/schema/mule/outlook365"
 	xmlns:email="http://www.mulesoft.org/schema/mule/email"
 	xmlns:salesforce-composite="http://www.mulesoft.org/schema/mule/salesforce-composite"
@@ -15,7 +14,8 @@
 	xmlns:db="http://www.mulesoft.org/schema/mule/db"
 	xmlns="http://www.mulesoft.org/schema/mule/core"
 	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
 http://www.mulesoft.org/schema/mule/email http://www.mulesoft.org/schema/mule/email/current/mule-email.xsd 
 http://www.mulesoft.org/schema/mule/file http://www.mulesoft.org/schema/mule/file/current/mule-file.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
 http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd
@@ -26,8 +26,7 @@ http://www.mulesoft.org/schema/mule/salesforce http://www.mulesoft.org/schema/mu
 http://www.mulesoft.org/schema/mule/ee/tracking http://www.mulesoft.org/schema/mule/ee/tracking/current/mule-tracking-ee.xsd
 http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd
 http://www.mulesoft.org/schema/mule/salesforce-composite http://www.mulesoft.org/schema/mule/salesforce-composite/current/mule-salesforce-composite.xsd
-http://www.mulesoft.org/schema/mule/outlook365 http://www.mulesoft.org/schema/mule/outlook365/current/mule-outlook365.xsd
-http://www.mulesoft.org/schema/mule/tls http://www.mulesoft.org/schema/mule/tls/current/mule-tls.xsd">
+http://www.mulesoft.org/schema/mule/outlook365 http://www.mulesoft.org/schema/mule/outlook365/current/mule-outlook365.xsd">
 	<db:config name="Products_Oracle_JDE_Database_Config"
 		doc:name="Database Config"
 		doc:id="d86fca43-10bf-4265-b8f2-2e9b8812fff3">
@@ -88,8 +87,11 @@ http://www.mulesoft.org/schema/mule/tls http://www.mulesoft.org/schema/mule/tls/
 		doc:name="Salesforce Config"
 		doc:id="33ac0030-519e-4c37-b4a9-6120a30fdc04">
 		<salesforce:oauth-client-credentials-connection >
-			<salesforce:oauth-client-credentials clientId="${secure::oauth.sf.key}" clientSecret="${secure::oauth.sf.secret}" tokenUrl="${oauth.sf.URL}" scopes="${oauth.sf.scopes}" authServerTlsContext="TLS_Context" />
-			<salesforce:oauth-store-config objectStore="Object_store" />
+			<reconnection >
+				<reconnect-forever />
+			</reconnection>
+			<salesforce:oauth-client-credentials clientId="${secure::sf.oauth.consumerKey}" clientSecret="${secure::sf.oauth.consumerSecret}" tokenUrl="${sf.tokenEndpoint}" />
+			<salesforce:oauth-store-config objectStore="ObjectStore-SFOauth" />
 		</salesforce:oauth-client-credentials-connection>
 		<expiration-policy maxIdleTime="1" timeUnit="HOURS" />
 	</salesforce:sfdc-config>
@@ -135,16 +137,10 @@ http://www.mulesoft.org/schema/mule/tls http://www.mulesoft.org/schema/mule/tls/
 		name="Salesforce_Composite_Config"
 		doc:name="Salesforce Composite Config"
 		doc:id="5c9e825b-4994-4fd5-b7ac-4a1b73578d88">
-		<salesforce-composite:oauth-user-pass-connection
-			consumerKey="${secure::sf.key}" consumerSecret="${secure::sf.secret}"
-			username="${sf.user}" password="${secure::sf.password}"
-			securityToken="${secure::sf.token}" tokenEndpoint="${sf.URL}"
-			responseTimeout="${sf.responseTimeout}">
-			<reconnection failsDeployment="true">
-				<reconnect frequency="${reconnect.frequency}"
-					count="${reconnect.attempts}" />
-			</reconnection>
-		</salesforce-composite:oauth-user-pass-connection>
+		<salesforce-composite:oauth-client-credentials-connection >
+			<salesforce-composite:oauth-client-credentials clientId="${secure::sf.oauth.consumerKey}" clientSecret="${secure::sf.oauth.consumerSecret}" tokenUrl="${sf.tokenEndpoint}" />
+			<salesforce-composite:oauth-store-config objectStore="ObjectStore-SFOauth" />
+		</salesforce-composite:oauth-client-credentials-connection>
 	</salesforce-composite:composite-config>
 	<!-- <email:smtp-config name="Email_SMTP" doc:name="Email SMTP" doc:id="59d1998f-e7db-476f-80c6-a88da0e96c58" 
 		from="mulesoftsmtpuser@ntnusa.com"> <email:smtp-connection host="smtp.office365.com" 
@@ -205,7 +201,12 @@ http://www.mulesoft.org/schema/mule/tls http://www.mulesoft.org/schema/mule/tls/
 		<http:listener-connection host="0.0.0.0"
 			port="8081" />
 	</http:listener-config>
-	<tls:context name="TLS_Context" doc:name="TLS Context" doc:id="02225322-5805-48e6-b9d3-d595ed91af46" >
-		<tls:trust-store insecure="true" />
-	</tls:context>
+	<os:object-store name="ObjectStore-SFOauth" doc:name="Object store" doc:id="854e549d-4ce2-4467-9df0-7cfa5c25fa56" config-ref="ObjectStore_SFAuth"/>
+	<os:config name="ObjectStore_SFAuth" doc:name="ObjectStore Config" doc:id="49cdfb22-af1d-444c-ba06-8811619498af" >
+		<os:connection >
+			<reconnection >
+				<reconnect-forever />
+			</reconnection>
+		</os:connection>
+	</os:config>
 </mule>
